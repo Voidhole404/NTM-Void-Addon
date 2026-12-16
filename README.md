@@ -4,15 +4,19 @@
 
 Stuff I think would look good in NTM.
 
-**Minecraft 1.12.2 · Cleanroom · Java 25 · Alpha 0.0.9**
+**Minecraft 1.12.2 · Forge + Java 8 or Cleanroom + Java 25 · Alpha 0.0.10**
 
 Void Addon is an independent community project by [Voidhole404](https://github.com/Voidhole404). Its in-game mod ID is `ntmvoid`.
 
 ## Installation
 
-1. Set up Minecraft 1.12.2 with Cleanroom and Java 25. The development profile uses Cleanroom 0.7.14-alpha and [NTM Community Edition](https://github.com/Warfactory-Official/Hbm-s-Nuclear-Tech-CE) 2.6.1.0.
-2. Install NTM CE and its dependencies. The addon uses the MixinBooter API.
-3. Place the release file `Void-Addon-0.0.9.jar` in the instance’s `mods` directory. Keep only one version installed.
+Use the same `Void-Addon-0.0.10.jar` for both setups.
+
+1. Choose Forge 1.12.2 with Java 8 and MixinBooter, or Cleanroom with Java 25 and its built-in MixinBooter support.
+2. Install [NTM Community Edition](https://github.com/Warfactory-Official/Hbm-s-Nuclear-Tech-CE) 2.6.1.0 and its dependencies. Use Java 8-compatible builds of all mods on Forge.
+3. Put the release JAR in the instance’s `mods` directory. Keep only one version installed.
+
+The Forge 14.23.5.2864 and Cleanroom 0.7.14-alpha mod discovery parsers read the same JAR successfully. Full in-game testing of this version is pending.
 
 [NTM Cursed Addon](https://github.com/ntmleafia/NTM-Cursed-Addon) enables the turbine changes. [NTM CE Space](https://github.com/Warfactory-Official/Hbm-s-Nuclear-Tech-CE-Space) is optional. Changes for the Space Addon are planned for a future update. The local profile includes Space 0.9.2. Dedicated-server testing is pending.
 
@@ -31,14 +35,17 @@ Void Addon is an independent community project by [Voidhole404](https://github.c
 
 ## Building on Windows
 
-Use JDK 25 and the included Gradle 9.2.1 wrapper. You need development JARs with deobfuscated names for both NTM CE and Cursed. Cursed is optional at runtime but required for compilation. Space is not a build dependency for now.
-
-Replace the two example paths with your development JARs. Run this command in PowerShell from the project root to build without installing into a launcher profile.
+Set JAVA_HOME to JDK 25. From the project root, run this command in PowerShell.
 
 ```powershell
-.\gradlew.bat clean assemble check reobfJar "-PhbmDevJar=C:/mod-dev/hbm-dev.jar" "-PleafiaDevJar=C:/mod-dev/leafia-dev.jar"
+.\gradlew.bat assemble check
 ```
 
+Gradle downloads [NTM CE 2.6.1.0](https://modrinth.com/mod/ntm-ce/version/8te6YIHl) and [Cursed v56_feature](https://github.com/ntmleafia/NTM-Cursed-Addon/releases/tag/v56_feature) and prepares their development mappings automatically. The first build needs internet access. Cursed is optional in game. Space is not required to build.
+
+Use `build/libs/Void-Addon-0.0.10.jar` for both loaders. The `-dev.jar` is for development only. The compiler targets Java 8, and the check task verifies the release bytecode.
+
+For local forks, override either dependency with `-PhbmDevJar=...` or `-PleafiaDevJar=...` pointing to a deobfuscated JAR.
 
 ## Credits
 

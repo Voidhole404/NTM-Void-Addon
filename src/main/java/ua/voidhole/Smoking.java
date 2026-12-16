@@ -32,22 +32,25 @@ public final class Smoking {
         CHANNEL.sendToAllTracking(message, player);
     }
     @SubscribeEvent public static void tick(TickEvent.PlayerTickEvent e) {
-        if (e.phase != TickEvent.Phase.END || !(e.player instanceof EntityPlayerMP player)) return;
+        if (e.phase != TickEvent.Phase.END || !(e.player instanceof EntityPlayerMP)) return;
+        EntityPlayerMP player = (EntityPlayerMP) e.player;
         int ticks = remaining(player);
         if (ticks == 1) set(player, 0);
         else if (ticks > 1) player.getEntityData().setInteger(KEY, ticks - 1);
     }
     @SubscribeEvent public static void tracking(StartTracking e) {
-        if (e.getEntityPlayer() instanceof EntityPlayerMP viewer && e.getTarget() instanceof EntityPlayer target)
-            CHANNEL.sendTo(new State(target), viewer);
+        if (e.getEntityPlayer() instanceof EntityPlayerMP && e.getTarget() instanceof EntityPlayer)
+            CHANNEL.sendTo(new State((EntityPlayer) e.getTarget()), (EntityPlayerMP) e.getEntityPlayer());
     }
     @SubscribeEvent public static void login(PlayerLoggedInEvent e) { syncSelf(e.player); }
     @SubscribeEvent public static void dimension(PlayerChangedDimensionEvent e) { syncSelf(e.player); }
     private static void syncSelf(EntityPlayer player) {
-        if (player instanceof EntityPlayerMP serverPlayer) CHANNEL.sendTo(new State(player), serverPlayer);
+        if (player instanceof EntityPlayerMP) CHANNEL.sendTo(new State(player), (EntityPlayerMP) player);
     }
     @SubscribeEvent public static void death(LivingDeathEvent e) {
-        if (e.getEntityLiving() instanceof EntityPlayerMP player && remaining(player) > 0) set(player,0);
+        if (!(e.getEntityLiving() instanceof EntityPlayerMP)) return;
+        EntityPlayerMP player = (EntityPlayerMP) e.getEntityLiving();
+        if (remaining(player) > 0) set(player, 0);
     }
     public static final class State implements IMessage {
         UUID id;

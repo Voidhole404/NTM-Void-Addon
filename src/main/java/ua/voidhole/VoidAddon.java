@@ -17,7 +17,7 @@ import net.minecraftforge.fml.common.event.*;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 import net.minecraftforge.fml.common.registry.GameRegistry;
 
-@Mod(modid = VoidAddon.ID, name = "Void Addon", version = "0.0.9", acceptedMinecraftVersions = "[1.12.2]",
+@Mod(modid = VoidAddon.ID, name = "Void Addon", version = "0.0.10", acceptedMinecraftVersions = "[1.12.2]",
         dependencies = "required-after:hbm;after:leafia;after:hbmspace")
 @Mod.EventBusSubscriber(modid = VoidAddon.ID)
 public final class VoidAddon {

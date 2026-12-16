@@ -27,7 +27,8 @@ public class FilteredCigarette extends Item {
     }
 
     @Override public ItemStack onItemUseFinish(ItemStack stack, World world, EntityLivingBase user) {
-        if (!world.isRemote && user instanceof EntityPlayerMP player && Smoking.remaining(player) == 0) {
+        if (!world.isRemote && user instanceof EntityPlayerMP && Smoking.remaining((EntityPlayerMP) user) == 0) {
+            EntityPlayerMP player = (EntityPlayerMP) user;
             if (!player.capabilities.isCreativeMode) {
                 stack.shrink(1);
                 HbmLivingProps.incrementBlackLung(player, 144);

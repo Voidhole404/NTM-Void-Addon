@@ -4,27 +4,59 @@ plugins {
 }
 
 group = 'ua.voidhole'
-version = '0.0.9'
+version = '0.0.10'
 minecraft { mcVersion = '1.12.2' }
 java { toolchain.languageVersion = JavaLanguageVersion.of(25) }
 tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8'
 }
-def hbm = file(providers.gradleProperty('hbmDevJar').getOrElse('../Hbm-s-Nuclear-Tech-CE/build/libs/NTM-CE-Voidhole-1.12.2-2.6.1.0-vh10-dev.jar'))
-def leafia = file(providers.gradleProperty('leafiaDevJar').getOrElse('../Hbm-s-Nuclear-Tech-CE/local-addons/leafia/build/libs/NTM-Cursed-Voidhole-CE_Addon-vh5-dev-java25.jar'))
-repositories { maven { url 'https://maven.cleanroommc.com' } }
-repositories { maven { url 'https://www.cursemaven.com' } }
+// Pin the release artifacts. RFG maps their SRG names to the development workspace.
+repositories {
+    exclusiveContent {
+        forRepository {
+            ivy {
+                name = 'NtmCeReleases'
+                url = uri('https://cdn.modrinth.com/data/oKqJzTkl/versions/')
+                patternLayout { artifact '[revision]/NTM-CE-1.12.2-2.6.1.0.jar' }
+                metadataSources { artifact() }
+            }
+        }
+        filter { includeModule('ntm.release', 'ntm-ce') }
+    }
+    exclusiveContent {
+        forRepository {
+            ivy {
+                name = 'CursedReleases'
+                url = uri('https://github.com/ntmleafia/NTM-Cursed-Addon/releases/download/')
+                patternLayout { artifact '[revision]/NTM_Cursed_Edition-CE_Addon.jar' }
+                metadataSources { artifact() }
+            }
+        }
+        filter { includeModule('ntm.release', 'ntm-cursed-java8') }
+    }
+    maven { url 'https://maven.cleanroommc.com' }
+    maven { url 'https://www.cursemaven.com' }
+}
+
+def modDependency = { String propertyName, String coordinates ->
+    def overridePath = providers.gradleProperty(propertyName).orNull
+    if (!overridePath) return dependencies.rfg.deobf(coordinates)
+    def jarFile = file(overridePath)
+    if (!jarFile.isFile()) throw new GradleException("Missing ${propertyName}: ${jarFile}")
+    return files(jarFile)
+}
+
 dependencies {
     compileOnly 'curse.maven:opencomputers-223008:6608365'
-    compileOnly files(hbm, leafia)
+    compileOnly modDependency('hbmDevJar', 'ntm.release:ntm-ce:8te6YIHl')
+    compileOnly modDependency('leafiaDevJar', 'ntm.release:ntm-cursed-java8:v56_feature')
     compileOnly 'zone.rong:mixinbooter:10.7'
 }
 tasks.named('compileJava', JavaCompile) {
     javaCompiler.set(javaToolchains.compilerFor {
         languageVersion.set(JavaLanguageVersion.of(25))
     })
-    sourceCompatibility = '25'
-    targetCompatibility = '25'
+    options.release.set(8)
     options.compilerArgs.add('-proc:none')
 }
 
@@ -34,3 +66,27 @@ tasks.named('processResources') {
     inputs.property('modVersion', project.version.toString())
     filesMatching('mcmod.info') { expand(modVersion: project.version.toString()) }
 }
+
+// Check the final remapped JAR, including any classes added during packaging.
+def releaseFile = tasks.named('reobfJar').flatMap { it.archiveFile }
+def verifyJava8 = tasks.register('verifyJava8') {
+    inputs.file(releaseFile)
+    doLast {
+        new java.util.jar.JarFile(releaseFile.get().asFile).withCloseable { jar ->
+            if (!jar.getEntry('ua/voidhole/VoidAddon.class')) {
+                throw new GradleException('Missing Void Addon entry point')
+            }
+            jar.entries().each { entry ->
+                if (entry.name.endsWith('.class')) {
+                    new DataInputStream(jar.getInputStream(entry)).withCloseable { input ->
+                        input.readInt() // magic
+                        input.readUnsignedShort() // minor
+                        int major = input.readUnsignedShort()
+                        if (major > 52) throw new GradleException("${entry.name} requires newer Java (major ${major})")
+                    }
+                }
+            }
+        }
+    }
+}
+tasks.named('check') { dependsOn verifyJava8 }

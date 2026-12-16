@@ -1,0 +1,8 @@
+tile.machine_glyphid_hive.name=Механічний штучний вулик гліфідів
+gui.glyphid_hive.on=Увімкнути
+gui.glyphid_hive.off=Вимкнути
+item.filtered_cigarette.name=Цигарка з вугільним фільтром
+item.filtered_cigarette.desc=Вугільний фільтр. Без полонію.
+key.ntmvoid.discard=Викинути цигарку
+key.categories.ntmvoid=Void Addon
+subtitles.ntmvoid.hive_running=Механізований вулик гуде

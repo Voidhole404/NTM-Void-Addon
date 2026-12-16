@@ -1,0 +1,13 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "ua.voidhole.mixin",
+  "compatibilityLevel": "JAVA_8",
+  "mixins": [
+    "AssemblyMachineMixin",
+    "RockMillMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

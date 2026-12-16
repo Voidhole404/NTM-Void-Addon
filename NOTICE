@@ -1,0 +1,18 @@
+NTM Void Addon
+Copyright 2026 Voidhole404
+
+Original Void Addon source code is licensed under the GNU General Public
+License, version 3 only (SPDX identifier GPL-3.0-only). See LICENSE.
+It is provided without warranty, to the extent permitted by law.
+
+This grant covers the original code. It does not relicense third-party
+components or grant a separate license for artwork, models or audio.
+
+Upstream projects and contributors are credited in README.md.
+HBM CE and Cursed are supplied separately as development dependencies.
+See the notices for the exact versions used when building.
+https://github.com/Warfactory-Official/Hbm-s-Nuclear-Tech-CE
+https://github.com/ntmleafia/NTM-Cursed-Addon
+
+The Gradle wrapper is distributed under the Apache License, Version 2.0.
+https://www.apache.org/licenses/LICENSE-2.0

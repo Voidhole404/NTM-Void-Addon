@@ -1,0 +1,36 @@
+plugins {
+    id 'java'
+    id 'com.gtnewhorizons.retrofuturagradle' version '2.0.2'
+}
+
+group = 'ua.voidhole'
+version = '0.0.9'
+minecraft { mcVersion = '1.12.2' }
+java { toolchain.languageVersion = JavaLanguageVersion.of(25) }
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
+def hbm = file(providers.gradleProperty('hbmDevJar').getOrElse('../Hbm-s-Nuclear-Tech-CE/build/libs/NTM-CE-Voidhole-1.12.2-2.6.1.0-vh10-dev.jar'))
+def leafia = file(providers.gradleProperty('leafiaDevJar').getOrElse('../Hbm-s-Nuclear-Tech-CE/local-addons/leafia/build/libs/NTM-Cursed-Voidhole-CE_Addon-vh5-dev-java25.jar'))
+repositories { maven { url 'https://maven.cleanroommc.com' } }
+repositories { maven { url 'https://www.cursemaven.com' } }
+dependencies {
+    compileOnly 'curse.maven:opencomputers-223008:6608365'
+    compileOnly files(hbm, leafia)
+    compileOnly 'zone.rong:mixinbooter:10.7'
+}
+tasks.named('compileJava', JavaCompile) {
+    javaCompiler.set(javaToolchains.compilerFor {
+        languageVersion.set(JavaLanguageVersion.of(25))
+    })
+    sourceCompatibility = '25'
+    targetCompatibility = '25'
+    options.compilerArgs.add('-proc:none')
+}
+
+apply from: 'gradle/install-test-profile.gradle'
+
+tasks.named('processResources') {
+    inputs.property('modVersion', project.version.toString())
+    filesMatching('mcmod.info') { expand(modVersion: project.version.toString()) }
+}

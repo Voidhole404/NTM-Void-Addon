@@ -1,0 +1,14 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "ua.voidhole.mixin",
+  "compatibilityLevel": "JAVA_8",
+  "mixins": [
+    "WindPlacementMixin",
+    "WindIntervalMixin",
+    "TurbineRecipeMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

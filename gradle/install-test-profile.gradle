@@ -1,0 +1,67 @@
+import java.nio.file.Files
+import java.nio.file.Path
+import java.nio.file.StandardCopyOption
+import java.nio.channels.FileChannel
+import java.nio.file.StandardOpenOption
+
+// Deploy the release JAR only after all build dependencies (including check) succeed.
+def release = tasks.named('reobfJar').flatMap { it.archiveFile }
+tasks.named('build') {
+    doLast {
+        def appData = System.getenv('APPDATA')
+        if (!appData) return
+        Path profile = new File(appData, 'PrismLauncher/instances/HBM-Voidhole-Local-Test').toPath()
+        if (!Files.isRegularFile(profile.resolve('.voidhole-local-test'))) {
+            logger.lifecycle('Local test profile absent; release JAR is in build/libs.')
+            return
+        }
+        Path source = release.get().asFile.toPath()
+        Path mods = profile.resolve('minecraft/mods')
+        Path backups = Files.createDirectories(profile.resolve('voidhole-backups/Void-Addon'))
+        Path target = mods.resolve(source.fileName)
+        def releasesIn = { Path dir ->
+            dir.toFile().listFiles().findAll {
+                it.isFile() && it.name ==~ /Void-Addon-[0-9]+(?:\.[0-9]+)+\.jar/
+            }.collect { it.toPath() }
+        }
+        def verifiedCopy = { Path from, Path to ->
+            Files.copy(from, to, StandardCopyOption.REPLACE_EXISTING)
+            if (Files.mismatch(from, to) != -1L) throw new GradleException("Copy verification failed: ${to}")
+        }
+        def replace = { Path from, Path to ->
+            Files.move(from, to, StandardCopyOption.ATOMIC_MOVE, StandardCopyOption.REPLACE_EXISTING)
+        }
+        FileChannel.open(backups.resolve('.install.lock'), StandardOpenOption.CREATE, StandardOpenOption.WRITE).withCloseable { channel ->
+            channel.lock().withCloseable {
+                def installed = releasesIn(mods)
+                if (installed.size() > 1) throw new GradleException("Multiple active Void Addon releases: ${installed}")
+                Path previous = installed ? installed.first() : null
+                if (previous == target && Files.mismatch(source, target) == -1L) return
+                Path staged = Files.createTempFile(mods, '.ntmvoid-', '.tmp')
+                Path save = previous ? Files.createTempFile(backups, '.previous-', '.tmp') : null
+                try {
+                    verifiedCopy(source, staged)
+                    if (previous) verifiedCopy(previous, save)
+                    replace(staged, target)
+                    try {
+                        if (previous && previous != target) Files.delete(previous)
+                        if (previous) replace(save, backups.resolve(previous.fileName))
+                    } catch (Exception failure) {
+                        if (previous && Files.exists(save)) {
+                            if (previous == target || !Files.exists(previous)) replace(save, previous)
+                            if (previous != target) Files.deleteIfExists(target)
+                        }
+                        throw failure
+                    }
+                    if (previous) {
+                        releasesIn(backups).findAll { it.fileName != previous.fileName }.each { Files.delete(it) }
+                    }
+                    logger.lifecycle("Installed ${target.fileName} in HBM-Voidhole-Local-Test")
+                } finally {
+                    Files.deleteIfExists(staged)
+                    if (save) Files.deleteIfExists(save)
+                }
+            }
+        }
+    }
+}

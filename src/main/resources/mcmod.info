@@ -1,0 +1,11 @@
+[
+  {
+    "modid": "ntmvoid",
+    "name": "Void Addon",
+    "authorList": ["Voidhole404"],
+    "description": "Mechanized Glyphid Hive, filtered cigarettes, recipes and balance changes for HBM CE with optional Cursed integration.",
+    "version": "${modVersion}",
+    "mcversion": "1.12.2",
+    "logoFile": "assets/ntmvoid/icon.png"
+  }
+]

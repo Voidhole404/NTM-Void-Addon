@@ -1,0 +1,8 @@
+tile.machine_glyphid_hive.name=Механический искусственный улей глифидов
+gui.glyphid_hive.on=Включить
+gui.glyphid_hive.off=Выключить
+item.filtered_cigarette.name=Сигарета с угольным фильтром
+item.filtered_cigarette.desc=Угольный фильтр. Без полония.
+key.ntmvoid.discard=Выбросить сигарету
+key.categories.ntmvoid=Void Addon
+subtitles.ntmvoid.hive_running=Механизированный улей гудит

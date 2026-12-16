@@ -1,0 +1,8 @@
+tile.machine_glyphid_hive.name=Mechanical Artificial Glyphid Hive
+gui.glyphid_hive.on=Enable
+gui.glyphid_hive.off=Disable
+item.filtered_cigarette.name=Filtered Cigarette
+item.filtered_cigarette.desc=Charcoal filter. No polonium.
+key.ntmvoid.discard=Discard cigarette
+key.categories.ntmvoid=Void Addon
+subtitles.ntmvoid.hive_running=Mechanized hive hums

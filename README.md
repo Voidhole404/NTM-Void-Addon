@@ -1,5 +1,7 @@
 # NTM Void Addon
 
+[![Download on CurseForge](https://img.shields.io/badge/Download%20on-CurseForge-F16436?style=for-the-badge&logo=curseforge&logoColor=white)](https://www.curseforge.com/minecraft/mc-mods/ntm-void-addon)
+
 <img src="src/main/resources/assets/ntmvoid/icon.png" width="112" alt="Void Addon black hole icon" align="right">
 
 Stuff I think would look good in NTM.

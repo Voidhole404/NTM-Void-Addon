@@ -59,7 +59,6 @@ public class TileEntityMachineGlyphidHive extends TileEntityMachineBase
     }
 
     private void updateHum() {
-        // Expire stale state if the player leaves the machine's sync radius.
         if (soundTicks <= 0) {
             stopHum();
             return;

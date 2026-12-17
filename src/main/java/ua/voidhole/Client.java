@@ -29,7 +29,6 @@ public final class Client {
         ClientRegistry.bindTileEntitySpecialRenderer(TileEntityMachineGlyphidHive.class,hive);
         Item block = Item.getItemFromBlock(VoidAddon.hive);
         itemModel(block, "machine_glyphid_hive", () -> {
-            // Fit the 3 x 2 x 3 multiblock around the item's center.
             GlStateManager.scale(.21, .21, .21);
             GlStateManager.translate(0, -1, 0);
             hive.drawModel();

@@ -16,7 +16,7 @@ import net.minecraftforge.fml.relauncher.Side;
 
 @Mod.EventBusSubscriber(modid=VoidAddon.ID)
 public final class Smoking {
-    static final int DURATION = 4200; // 3 min 30 s at 20 TPS
+    static final int DURATION = 4200;
     private static final String KEY = "ntmvoid.smokingTicks";
     static final SimpleNetworkWrapper CHANNEL = NetworkRegistry.INSTANCE.newSimpleChannel("ntmvoid:smoking");
     static void register() {

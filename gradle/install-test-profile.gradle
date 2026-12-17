@@ -4,7 +4,6 @@ import java.nio.file.StandardCopyOption
 import java.nio.channels.FileChannel
 import java.nio.file.StandardOpenOption
 
-// Deploy the release JAR only after all build dependencies (including check) succeed.
 def release = tasks.named('reobfJar').flatMap { it.archiveFile }
 tasks.named('build') {
     doLast {

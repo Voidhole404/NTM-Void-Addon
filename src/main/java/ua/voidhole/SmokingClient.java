@@ -50,7 +50,6 @@ public final class SmokingClient {
             Smoking.CHANNEL.sendToServer(new Smoking.Discard());
     }
     private static void drawFromFilter(){
-        // The filter is at +7/16 on the authored model's X axis.
         GlStateManager.translate(-7.0/16,0,0);
         GlStateManager.color(1,1,1,1);
         Client.drawCigarette(texture);

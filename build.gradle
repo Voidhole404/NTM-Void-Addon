@@ -10,7 +10,6 @@ java { toolchain.languageVersion = JavaLanguageVersion.of(25) }
 tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8'
 }
-// Pin the release artifacts. RFG maps their SRG names to the development workspace.
 repositories {
     exclusiveContent {
         forRepository {
@@ -67,7 +66,6 @@ tasks.named('processResources') {
     filesMatching('mcmod.info') { expand(modVersion: project.version.toString()) }
 }
 
-// Check the final remapped JAR, including any classes added during packaging.
 def releaseFile = tasks.named('reobfJar').flatMap { it.archiveFile }
 def verifyJava8 = tasks.register('verifyJava8') {
     inputs.file(releaseFile)
@@ -79,8 +77,8 @@ def verifyJava8 = tasks.register('verifyJava8') {
             jar.entries().each { entry ->
                 if (entry.name.endsWith('.class')) {
                     new DataInputStream(jar.getInputStream(entry)).withCloseable { input ->
-                        input.readInt() // magic
-                        input.readUnsignedShort() // minor
+                        input.readInt()
+                        input.readUnsignedShort()
                         int major = input.readUnsignedShort()
                         if (major > 52) throw new GradleException("${entry.name} requires newer Java (major ${major})")
                     }

@@ -4,7 +4,6 @@ build/
 run/
 *.iml
 
-# Local release notes and draft
 /RELEASE-PREP.md
 /README.github.md
 /gradle.properties

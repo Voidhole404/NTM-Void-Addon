@@ -7,7 +7,6 @@ import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.MathHelper;
 import static org.lwjgl.opengl.GL11.*;
 
-/** Camera-space mesh. Local -Z points from the black filter to the ember. */
 final class MouthCigarette {
     private static final int SIDES = 7;
     private static final double SCALE = .92;
@@ -20,10 +19,9 @@ final class MouthCigarette {
         double yaw = Math.toRadians(25 + .45 * Math.sin(time * 1.7));
         double x = .16 * aspect * .70;
         double y = -.72 + .006 * Math.sin(time * 2.3);
-        double filterZ = -.92; // Keep the near cap below the frame throughout the sway.
+        double filterZ = -.92;
         double heat = .83 + .10 * Math.sin(time * 3) + .06 * Math.sin(time * 11);
 
-        // Use the same eye-level block and sky light as ItemRenderer.setLightmap.
         EntityPlayer player = mc.player;
         int light = mc.world.getCombinedLight(new BlockPos(player.posX,
                 player.posY + player.getEyeHeight(), player.posZ), 0);
@@ -31,7 +29,6 @@ final class MouthCigarette {
         mc.entityRenderer.enableLightmap();
         OpenGlHelper.setLightmapTextureCoords(OpenGlHelper.lightmapTexUnit, light & 65535, light >>> 16);
 
-        // Isolate fixed-function state from Minecraft's cached GlStateManager state.
         glPushAttrib(GL_ENABLE_BIT | GL_CURRENT_BIT | GL_COLOR_BUFFER_BIT |
                 GL_POLYGON_BIT | GL_LIGHTING_BIT | GL_TRANSFORM_BIT | GL_TEXTURE_BIT);
         glMatrixMode(GL_PROJECTION);
@@ -61,7 +58,6 @@ final class MouthCigarette {
                 barrel(heat);
             } finally { glPopMatrix(); }
 
-            // Only the ember and its halo emit light.
             setLightmapEnabled(false);
             glDisable(GL_CULL_FACE);
             glEnable(GL_BLEND);
@@ -88,7 +84,6 @@ final class MouthCigarette {
         OpenGlHelper.setActiveTexture(OpenGlHelper.defaultTexUnit);
     }
 
-    // Same phase and transforms as EntityRenderer.applyBobbing in 1.12.2.
     private static void applyBobbing(EntityPlayer player, float partial) {
         float step = player.distanceWalkedModified - player.prevDistanceWalkedModified;
         float phase = -(player.distanceWalkedModified + step * partial) * (float) Math.PI;
@@ -120,7 +115,6 @@ final class MouthCigarette {
         }
         glEnd();
         setLightmapEnabled(true);
-        // Near cap below the viewport. The far cap faces away.
         glColor3f(.055f, .055f, .06f);
         glBegin(GL_TRIANGLE_FAN);
         glVertex3d(0, 0, 0);
@@ -152,7 +146,6 @@ final class MouthCigarette {
         glEnd();
     }
 
-    // Two strips share a translucent centerline and fade to clear edges.
     private static void smoke(double time) {
         for (int side = -1; side <= 1; side += 2) {
             glBegin(GL_TRIANGLE_STRIP);

@@ -1,0 +1,8 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "ua.voidhole.solar",
+  "compatibilityLevel": "JAVA_8",
+  "mixins": ["WorldMixin", "ChunkMixin"],
+  "injectors": {"defaultRequire": 1}
+}

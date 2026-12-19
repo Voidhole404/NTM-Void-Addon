@@ -6,3 +6,10 @@ item.filtered_cigarette.desc=Угольный фильтр. Без полони�
 key.ntmvoid.discard=Выбросить сигарету
 key.categories.ntmvoid=Void Addon
 subtitles.ntmvoid.hive_running=Механизированный улей гудит
+
+tile.ntmvoid.reinforced_asphalt.name=Усиленный асфальт
+tile.ntmvoid.reinforced_asphalt_light.name=Усиленный асфальт со светокамнем
+tile.ntmvoid.reinforced_asphalt_stairs.name=Ступени из усиленного асфальта
+tile.ntmvoid.reinforced_asphalt_light_stairs.name=Ступени из усиленного асфальта со светокамнем
+tooltip.ntmvoid.asphalt_speed=Скорость передвижения +70%%
+tile.ntmvoid.solar_core.name=Солнечное ядро

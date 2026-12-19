@@ -6,19 +6,19 @@
 
 Stuff I think would look good in NTM.
 
-**Minecraft 1.12.2 · Forge + Java 8 or Cleanroom + Java 25 · Alpha 0.0.10**
+**Minecraft 1.12.2 · Forge + Java 8 or Cleanroom + Java 25 · Alpha 0.0.11 (test build)**
 
 Void Addon is an independent community project by [Voidhole404](https://github.com/Voidhole404). Its in-game mod ID is `ntmvoid`.
 
 ## Installation
 
-Use the same `Void-Addon-0.0.10.jar` for both setups.
+Use the same `Void-Addon-0.0.11.jar` for both setups.
 
 1. Choose Forge 1.12.2 with Java 8 and MixinBooter, or Cleanroom with Java 25 and its built-in MixinBooter support.
 2. Install [NTM Community Edition](https://github.com/Warfactory-Official/Hbm-s-Nuclear-Tech-CE) 2.6.1.0 and its dependencies. Use Java 8-compatible builds of all mods on Forge.
 3. Put the release JAR in the instance’s `mods` directory. Keep only one version installed.
 
-The Forge 14.23.5.2864 and Cleanroom 0.7.14-alpha mod discovery parsers read the same JAR successfully. Full in-game testing of this version is pending.
+In-game testing of 0.0.11 on Forge and Cleanroom is pending.
 
 [NTM Cursed Addon](https://github.com/ntmleafia/NTM-Cursed-Addon) enables the turbine changes. [NTM CE Space](https://github.com/Warfactory-Official/Hbm-s-Nuclear-Tech-CE-Space) is optional. Changes for the Space Addon are planned for a future update. The local profile includes Space 0.9.2. Dedicated-server testing is pending.
 
@@ -45,7 +45,7 @@ Set JAVA_HOME to JDK 25. From the project root, run this command in PowerShell.
 
 Gradle downloads [NTM CE 2.6.1.0](https://modrinth.com/mod/ntm-ce/version/8te6YIHl) and [Cursed v56_feature](https://github.com/ntmleafia/NTM-Cursed-Addon/releases/tag/v56_feature) and prepares their development mappings automatically. The first build needs internet access. Cursed is optional in game. Space is not required to build.
 
-Use `build/libs/Void-Addon-0.0.10.jar` for both loaders. The `-dev.jar` is for development only. The compiler targets Java 8, and the check task verifies the release bytecode.
+Use `build/libs/Void-Addon-0.0.11.jar` for both loaders. The `-dev.jar` is for development only. The compiler targets Java 8, and the check task verifies the release bytecode.
 
 For local forks, override either dependency with `-PhbmDevJar=...` or `-PleafiaDevJar=...` pointing to a deobfuscated JAR.
 

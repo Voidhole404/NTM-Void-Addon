@@ -2,6 +2,7 @@ package ua.voidhole;
 
 import com.hbm.render.loader.HFRWavefrontObject;
 import com.hbm.render.loader.WaveFrontObjectVAO;
+import net.minecraft.block.Block;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.GlStateManager;
 import net.minecraft.client.renderer.block.model.ModelResourceLocation;
@@ -25,6 +26,12 @@ public final class Client {
 
     @SubscribeEvent(priority=EventPriority.LOWEST)
     public static void models(ModelRegistryEvent event) {
+        ModelLoader.setCustomModelResourceLocation(Item.getItemFromBlock(SolarCore.SUN), 0,
+                new ModelResourceLocation(SolarCore.SUN.getRegistryName(), "inventory"));
+        for (Block road : ReinforcedAsphalt.ALL) {
+            ModelLoader.setCustomModelResourceLocation(Item.getItemFromBlock(road), 0,
+                    new ModelResourceLocation(road.getRegistryName(), "inventory"));
+        }
         RenderGlyphidHive hive = new RenderGlyphidHive();
         ClientRegistry.bindTileEntitySpecialRenderer(TileEntityMachineGlyphidHive.class,hive);
         Item block = Item.getItemFromBlock(VoidAddon.hive);

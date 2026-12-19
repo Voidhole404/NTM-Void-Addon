@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "bottom": "ntmvoid:blocks/reinforced_asphalt_bottom",
+    "top": "ntmvoid:blocks/reinforced_asphalt_light_top",
+    "side": "ntmvoid:blocks/reinforced_asphalt_light_side"
+  }
+}

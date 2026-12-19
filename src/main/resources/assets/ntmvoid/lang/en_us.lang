@@ -6,3 +6,11 @@ item.filtered_cigarette.desc=Charcoal filter. No polonium.
 key.ntmvoid.discard=Discard cigarette
 key.categories.ntmvoid=Void Addon
 subtitles.ntmvoid.hive_running=Mechanized hive hums
+
+tile.ntmvoid.reinforced_asphalt.name=Reinforced Asphalt
+tile.ntmvoid.reinforced_asphalt_light.name=Glowstone Reinforced Asphalt
+tile.ntmvoid.reinforced_asphalt_stairs.name=Reinforced Asphalt Stairs
+tile.ntmvoid.reinforced_asphalt_light_stairs.name=Glowstone Reinforced Asphalt Stairs
+tooltip.ntmvoid.asphalt_nospawn=Mobs cannot spawn on this block!
+tooltip.ntmvoid.asphalt_speed=Movement speed +70%%
+tile.ntmvoid.solar_core.name=Solar Core

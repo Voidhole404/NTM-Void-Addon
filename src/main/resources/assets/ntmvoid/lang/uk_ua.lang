@@ -6,3 +6,10 @@ item.filtered_cigarette.desc=Вугільний фільтр. Без полон�
 key.ntmvoid.discard=Викинути цигарку
 key.categories.ntmvoid=Void Addon
 subtitles.ntmvoid.hive_running=Механізований вулик гуде
+
+tile.ntmvoid.reinforced_asphalt.name=Посилений асфальт
+tile.ntmvoid.reinforced_asphalt_light.name=Посилений асфальт зі світокаменем
+tile.ntmvoid.reinforced_asphalt_stairs.name=Сходи з посиленого асфальту
+tile.ntmvoid.reinforced_asphalt_light_stairs.name=Сходи з посиленого асфальту зі світокаменем
+tooltip.ntmvoid.asphalt_speed=Швидкість руху +70%%
+tile.ntmvoid.solar_core.name=Сонячне ядро

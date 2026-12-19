@@ -4,7 +4,7 @@ plugins {
 }
 
 group = 'ua.voidhole'
-version = '0.0.10'
+version = '0.0.11'
 minecraft { mcVersion = '1.12.2' }
 java { toolchain.languageVersion = JavaLanguageVersion.of(25) }
 tasks.withType(JavaCompile).configureEach {
@@ -88,3 +88,7 @@ def verifyJava8 = tasks.register('verifyJava8') {
     }
 }
 tasks.named('check') { dependsOn verifyJava8 }
+
+tasks.named('jar') {
+    manifest.attributes('FMLCorePlugin': 'ua.voidhole.bootstrap.SolarLoader', 'FMLCorePluginContainsFMLMod': 'true')
+}

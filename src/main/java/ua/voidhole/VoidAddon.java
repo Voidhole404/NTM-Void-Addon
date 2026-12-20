@@ -19,24 +19,37 @@ import net.minecraftforge.fml.common.event.*;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 import net.minecraftforge.fml.common.registry.GameRegistry;
 
-@Mod(modid = VoidAddon.ID, name = "Void Addon", version = "0.0.11", acceptedMinecraftVersions = "[1.12.2]",
+@Mod(modid = VoidAddon.ID, name = "Void Addon", version = "0.0.16", acceptedMinecraftVersions = "[1.12.2]",
         dependencies = "required-after:hbm;after:leafia;after:hbmspace")
 @Mod.EventBusSubscriber(modid = VoidAddon.ID)
 public final class VoidAddon {
     public static final String ID = "ntmvoid";
+    static final SoundEvent SOLAR_RUNNING = new SoundEvent(id("solar_running")).setRegistryName(id("solar_running"));
+    static final SoundEvent SOLAR_ALARM = new SoundEvent(id("solar_alarm")).setRegistryName(id("solar_alarm"));
     static final SoundEvent HIVE_RUNNING = new SoundEvent(id("hive_running")).setRegistryName(id("hive_running"));
 
     @SubscribeEvent public static void sounds(RegistryEvent.Register<SoundEvent> event) {
-        event.getRegistry().register(HIVE_RUNNING);
+        event.getRegistry().registerAll(HIVE_RUNNING, SOLAR_RUNNING, SOLAR_ALARM);
     }
 
+    public static Block fabricator;
     public static Block hive;
     public static Item cigarette;
+    static Item thermalDistributionModule;
+    static Item gravityModule;
+
+    private static Item module(String name) {
+        return new Item().setRegistryName(id(name)).setTranslationKey(ID + "." + name)
+                .setCreativeTab(MainRegistry.partsTab).setMaxStackSize(64);
+    }
     static ResourceLocation id(String name) { return new ResourceLocation(ID, name); }
 
     @SubscribeEvent public static void blocks(RegistryEvent.Register<Block> event) {
         hive = new MachineGlyphidHive(Material.IRON, "machine_glyphid_hive")
                 .setCreativeTab(MainRegistry.machineTab).setHardness(5).setResistance(100);
+        fabricator = new SolarFabricator().setCreativeTab(MainRegistry.machineTab).setHardness(5).setResistance(100);
+        event.getRegistry().register(fabricator);
+        GameRegistry.registerTileEntity(TileSolarFabricator.class, id("tile_solar_fabricator"));
         event.getRegistry().register(hive);
         event.getRegistry().registerAll(ReinforcedAsphalt.ALL);
         event.getRegistry().register(SolarCore.SUN);
@@ -46,9 +59,12 @@ public final class VoidAddon {
     @SubscribeEvent public static void items(RegistryEvent.Register<Item> event) {
         cigarette = new FilteredCigarette().setRegistryName(id("filtered_cigarette"))
                 .setTranslationKey("filtered_cigarette").setMaxStackSize(16).setCreativeTab(MainRegistry.consumableTab);
-        event.getRegistry().register(cigarette);
+        thermalDistributionModule = module("thermal_distribution_module");
+        gravityModule = module("gravity_module");
+        event.getRegistry().registerAll(cigarette, thermalDistributionModule, gravityModule);
         event.getRegistry().register(new net.minecraft.item.ItemBlock(SolarCore.SUN).setRegistryName(SolarCore.SUN.getRegistryName()));
         for (Block road : ReinforcedAsphalt.ALL) event.getRegistry().register(new ReinforcedAsphalt.RoadItem(road));
+        event.getRegistry().register(new ItemBlockBase(fabricator).setRegistryName(fabricator.getRegistryName()));
         event.getRegistry().register(new ItemBlockBase(hive).setRegistryName(hive.getRegistryName()));
     }
     @SubscribeEvent public static void recipes(RegistryEvent.Register<IRecipe> event) {

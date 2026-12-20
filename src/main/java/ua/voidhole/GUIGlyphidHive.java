@@ -18,12 +18,7 @@ public class GUIGlyphidHive extends GuiContainer {
 
     @Override public void initGui() {
         super.initGui();
-        toggle = addButton(new GuiButton(0, guiLeft + 105, guiTop + 62, 63, 19, ""));
-        updateScreen();
-    }
-    @Override public void updateScreen() {
-        super.updateScreen();
-        if (toggle != null) toggle.displayString = I18n.format(hive.enabled ? "gui.glyphid_hive.off" : "gui.glyphid_hive.on");
+        toggle = addButton(new GuiButton(0, guiLeft + 143, guiTop + 62, 20, 19, ""));
     }
     @Override protected void actionPerformed(GuiButton button) {
         if (button == toggle && mc.playerController != null) mc.playerController.sendEnchantPacket(inventorySlots.windowId, 0);
@@ -32,6 +27,14 @@ public class GUIGlyphidHive extends GuiContainer {
     @Override public void drawScreen(int mouseX, int mouseY, float partialTicks) {
         drawDefaultBackground();
         super.drawScreen(mouseX, mouseY, partialTicks);
+        int x = toggle.x + 10, y = toggle.y + 9;
+        if (hive.enabled) {
+            drawRect(x-4, y-4, x-1, y+5, 0xffffcc60);
+            drawRect(x+1, y-4, x+4, y+5, 0xffffcc60);
+        } else {
+            for (int i=0; i<8; i++) drawRect(x-3+i, y-4+i/2, x-2+i, y+5-i/2, 0xff90ff86);
+        }
+        if (toggle.isMouseOver()) drawHoveringText(I18n.format(hive.enabled ? "gui.glyphid_hive.off" : "gui.glyphid_hive.on"), mouseX, mouseY);
         renderHoveredToolTip(mouseX, mouseY);
     }
 

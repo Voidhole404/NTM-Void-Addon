@@ -19,6 +19,12 @@ import net.minecraftforge.fml.relauncher.Side;
 public final class Client {
     private static WaveFrontObjectVAO cigaretteModel;
 
+    @SubscribeEvent public static void describe(net.minecraftforge.event.entity.player.ItemTooltipEvent event) {
+        Item item = event.getItemStack().getItem();
+        if (item == Item.getItemFromBlock(VoidAddon.hive) || item == Item.getItemFromBlock(VoidAddon.fabricator))
+            event.getToolTip().add(net.minecraft.client.resources.I18n.format("tooltip.ntmvoid." + item.getRegistryName().getPath()));
+    }
+
     static void drawCigarette(ResourceLocation texture) {
         Minecraft.getMinecraft().getTextureManager().bindTexture(texture);
         cigaretteModel.renderAll();
@@ -26,18 +32,30 @@ public final class Client {
 
     @SubscribeEvent(priority=EventPriority.LOWEST)
     public static void models(ModelRegistryEvent event) {
+        for (Item module : new Item[]{VoidAddon.thermalDistributionModule, VoidAddon.gravityModule}) {
+            ModelLoader.setCustomModelResourceLocation(module, 0, new ModelResourceLocation(module.getRegistryName(), "inventory"));
+        }
         ModelLoader.setCustomModelResourceLocation(Item.getItemFromBlock(SolarCore.SUN), 0,
                 new ModelResourceLocation(SolarCore.SUN.getRegistryName(), "inventory"));
         for (Block road : ReinforcedAsphalt.ALL) {
             ModelLoader.setCustomModelResourceLocation(Item.getItemFromBlock(road), 0,
                     new ModelResourceLocation(road.getRegistryName(), "inventory"));
         }
+        ClientRegistry.bindTileEntitySpecialRenderer(SolarCore.Emitter.class, new RenderSolarCore());
+        RenderFabricator fabricator = new RenderFabricator();
+        ClientRegistry.bindTileEntitySpecialRenderer(TileSolarFabricator.class, fabricator);
+        itemModel(Item.getItemFromBlock(VoidAddon.fabricator), "solar_fabricator", () -> {
+            GlStateManager.scale(.063, .063, .063);
+            GlStateManager.translate(0, -5, 0);
+            GlStateManager.rotate(180, 0, 1, 0);
+            fabricator.drawFrame();
+        });
         RenderGlyphidHive hive = new RenderGlyphidHive();
         ClientRegistry.bindTileEntitySpecialRenderer(TileEntityMachineGlyphidHive.class,hive);
         Item block = Item.getItemFromBlock(VoidAddon.hive);
         itemModel(block, "machine_glyphid_hive", () -> {
-            GlStateManager.scale(.21, .21, .21);
-            GlStateManager.translate(0, -1, 0);
+            GlStateManager.scale(.126, .126, .126);
+            GlStateManager.translate(0, -1.6, 0);
             hive.drawModel();
         });
         cigaretteModel = new HFRWavefrontObject(VoidAddon.id("models/cigarette.obj")).asVBO();

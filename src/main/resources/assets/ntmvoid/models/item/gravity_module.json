@@ -1,0 +1,6 @@
+{
+  "parent": "item/generated",
+  "textures": {
+    "layer0": "ntmvoid:items/gravity_module"
+  }
+}

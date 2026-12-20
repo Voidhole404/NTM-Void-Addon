@@ -1,6 +1,20 @@
 {
   "hive_running": {
     "subtitle": "subtitles.ntmvoid.hive_running",
-    "sounds": ["ntmvoid:hive_running"]
+    "sounds": [
+      "ntmvoid:hive_running"
+    ]
+  },
+  "solar_running": {
+    "subtitle": "subtitles.ntmvoid.solar_running",
+    "sounds": [
+      "ntmvoid:solar_running"
+    ]
+  },
+  "solar_alarm": {
+    "subtitle": "subtitles.ntmvoid.solar_alarm",
+    "sounds": [
+      "ntmvoid:solar_alarm"
+    ]
   }
 }

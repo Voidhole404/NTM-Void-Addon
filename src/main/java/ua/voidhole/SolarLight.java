@@ -14,9 +14,11 @@ public final class SolarLight {
     }
 
     public static final ThreadLocal<Integer> UPDATING = ThreadLocal.withInitial(() -> 0);
-    private static final int R = 40, N = R * 2 + 1, PLANE = N*N;
+    private static final int R = 100, N = R * 2 + 1, PLANE = N*N;
     private final BlockPos center;
     private volatile byte[] levels;
+    private byte[] pending;
+    private int slice;
     private volatile boolean dirty = true;
 
     SolarLight(BlockPos center) {
@@ -57,16 +59,26 @@ public final class SolarLight {
     }
 
     void refresh(World world) {
-        if (!dirty) return;
-        dirty = false;
-        byte[] next = new byte[N*PLANE];
+        if (pending == null) {
+            if (!dirty) return;
+            dirty = false;
+            pending = new byte[N*PLANE];
+            slice = 0;
+        }
+        byte[] next = pending;
+        long deadline = System.nanoTime() + 2500000L;
         BlockPos.MutableBlockPos at = new BlockPos.MutableBlockPos();
-        for (int k = 0; k < N; k++) {
+        while (slice < N) {
+            int k = slice++;
+            if (k > 0 && System.nanoTime() >= deadline) {
+                slice--;
+                return;
+            }
             int z = offset(k);
             for (int j = 0; j < N; j++) {
                 int y = offset(j);
                 int yz = y*y + z*z;
-                if (yz > R*R) continue;
+                if (yz > R*R || center.getY()+y < 0 || center.getY()+y >= world.getHeight()) continue;
                 for (int i = 0; i < N; i++) {
                     int x = offset(i);
                     int square = yz + x*x;
@@ -89,6 +101,7 @@ public final class SolarLight {
                 }
             }
         }
+        pending = null;
         if (!java.util.Arrays.equals(levels, next)) {
             levels = next;
             redraw(world);

@@ -16,9 +16,6 @@ import net.minecraft.block.state.IBlockState;
 import net.minecraft.client.resources.I18n;
 import net.minecraft.client.util.ITooltipFlag;
 import net.minecraft.entity.EntityLiving.SpawnPlacementType;
-import net.minecraft.entity.SharedMonsterAttributes;
-import net.minecraft.entity.ai.attributes.AttributeModifier;
-import net.minecraft.entity.ai.attributes.IAttributeInstance;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.init.Blocks;
 import net.minecraft.init.Items;
@@ -32,11 +29,9 @@ import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
 
 import java.util.List;
-import java.util.UUID;
 
 final class ReinforcedAsphalt extends Block {
-    private static final AttributeModifier SPEED = new AttributeModifier(
-            UUID.fromString("a19fc3cf-f44a-46b6-8555-8ad47609fd42"), "ntmvoid.asphalt", .70D, 2).setSaved(false);
+    private static final double SPEED = 1.7D;
 
     static final Block ROAD = new ReinforcedAsphalt("reinforced_asphalt", false);
     static final Block LIT = new ReinforcedAsphalt("reinforced_asphalt_light", true);
@@ -104,15 +99,14 @@ final class ReinforcedAsphalt extends Block {
     }
 
     static void updateSpeed(EntityPlayer player) {
-        IAttributeInstance movement = player.getEntityAttribute(SharedMonsterAttributes.MOVEMENT_SPEED);
-        boolean active = false;
-        if (player.onGround && !player.capabilities.isFlying && !player.isRiding()) {
-            BlockPos below = new BlockPos(player.posX, player.getEntityBoundingBox().minY - .01, player.posZ);
-            Block surface = player.world.getBlockState(below).getBlock();
-            active = surface instanceof ReinforcedAsphalt || surface instanceof Steps;
+        if (!player.world.isRemote || !player.onGround || player.capabilities.isFlying || player.isRiding()) return;
+        if (player.moveForward == 0 && player.moveStrafing == 0) return;
+
+        BlockPos below = new BlockPos(player.posX, player.getEntityBoundingBox().minY - .01, player.posZ);
+        Block surface = player.world.getBlockState(below).getBlock();
+        if (surface instanceof ReinforcedAsphalt || surface instanceof Steps) {
+            player.motionX *= SPEED;
+            player.motionZ *= SPEED;
         }
-        boolean applied = movement.getModifier(SPEED.getID()) != null;
-        if (active && !applied) movement.applyModifier(SPEED);
-        if (!active && applied) movement.removeModifier(SPEED);
     }
 }

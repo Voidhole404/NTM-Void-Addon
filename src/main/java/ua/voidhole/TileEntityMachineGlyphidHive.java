@@ -101,7 +101,11 @@ public class TileEntityMachineGlyphidHive extends TileEntityMachineBase
         return facing.offsetY != 0 || facing == ForgeDirection.UNKNOWN ? ForgeDirection.NORTH : facing;
     }
 
-    private BlockPos port(EnumFacing side, int lane) { return pos.offset(side).offset(side.rotateY(), lane); }
+    static BlockPos port(BlockPos center, EnumFacing side, int lane) {
+        return center.offset(side, 2).offset(side.rotateY(), lane * 2);
+    }
+    private BlockPos port(EnumFacing side, int lane) { return port(pos, side, lane); }
+    boolean pumpsActive() { return running && soundTicks > 0; }
     private boolean atPort(EnumFacing side) {
         if (side == null || side.getAxis().isVertical() || side == front().toEnumFacing()) return false;
         BlockPos accessor = CapabilityContextProvider.getAccessor(pos);
@@ -226,8 +230,10 @@ public class TileEntityMachineGlyphidHive extends TileEntityMachineBase
         return super.writeToNBT(tag);
     }
 
+    @Override public boolean shouldRenderInPass(int pass) { return pass == 0 || pass == 1; }
+
     @Override public AxisAlignedBB getRenderBoundingBox() {
-        return new AxisAlignedBB(pos.add(-1, 0, -1), pos.add(2, 2, 2));
+        return new AxisAlignedBB(pos.add(-2, 0, -2), pos.add(3, 4, 3));
     }
     @Override public Container provideContainer(int id, EntityPlayer player, World world, int x, int y, int z) {
         return new ContainerGlyphidHive(player.inventory, this);

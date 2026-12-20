@@ -30,6 +30,12 @@ public final class SolarCore extends Block {
     @Override public TileEntity createTileEntity(World world, IBlockState state) { return new Emitter(); }
 
     public static final class Emitter extends TileEntity implements ITickable {
+        @Override public boolean shouldRenderInPass(int pass) { return pass == 1; }
+
+        @Override public AxisAlignedBB getRenderBoundingBox() {
+            return new AxisAlignedBB(pos).grow(1.1);
+        }
+
         private SolarLight light;
         private int ticks;
 
@@ -38,7 +44,8 @@ public final class SolarCore extends Block {
                 light = new SolarLight(pos);
                 SolarLight.sources(world).add(light);
             }
-            if (ticks++ % 10 == 0) light.refresh(world);
+            ticks++;
+            light.refresh(world);
             if (world.isRemote || (ticks - 1) % 5 != 0) return;
             AxisAlignedBB bounds = new AxisAlignedBB(pos);
             for (EntityLivingBase mob : world.getEntitiesWithinAABB(EntityLivingBase.class, bounds.grow(2))) {

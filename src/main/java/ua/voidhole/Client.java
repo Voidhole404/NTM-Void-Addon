@@ -35,8 +35,10 @@ public final class Client {
         for (Item module : new Item[]{VoidAddon.thermalDistributionModule, VoidAddon.gravityModule}) {
             ModelLoader.setCustomModelResourceLocation(module, 0, new ModelResourceLocation(module.getRegistryName(), "inventory"));
         }
-        ModelLoader.setCustomModelResourceLocation(Item.getItemFromBlock(SolarCore.SUN), 0,
-                new ModelResourceLocation(SolarCore.SUN.getRegistryName(), "inventory"));
+        for (Block star : SolarCore.ALL) {
+            ModelLoader.setCustomModelResourceLocation(Item.getItemFromBlock(star), 0,
+                    new ModelResourceLocation(star.getRegistryName(), "inventory"));
+        }
         for (Block road : ReinforcedAsphalt.ALL) {
             ModelLoader.setCustomModelResourceLocation(Item.getItemFromBlock(road), 0,
                     new ModelResourceLocation(road.getRegistryName(), "inventory"));

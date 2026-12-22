@@ -15,12 +15,23 @@ import net.minecraft.world.World;
 
 
 public final class SolarCore extends Block {
-    static final Block SUN = new SolarCore();
+    static final SolarCore SUN = new SolarCore("solar_core", 0xffc341);
+    static final SolarCore[] ALL = {
+            SUN,
+            new SolarCore("red_dwarf", 0xff3315),
+            new SolarCore("blue_giant", 0x209cff),
+            new SolarCore("white_dwarf", 0xc8e4ff),
+            new SolarCore("neutron_star", 0xa034ff),
+            new SolarCore("void_star", 0x7002bc)
+    };
 
-    private SolarCore() {
+    final int haloColor;
+
+    private SolarCore(String name, int haloColor) {
         super(Material.ROCK);
-        setRegistryName(VoidAddon.id("solar_core"));
-        setTranslationKey("ntmvoid.solar_core");
+        this.haloColor = haloColor;
+        setRegistryName(VoidAddon.id(name));
+        setTranslationKey(VoidAddon.ID + "." + name);
         setCreativeTab(MainRegistry.blockTab);
         setHardness(4F);
         setLightLevel(1F);
@@ -40,6 +51,7 @@ public final class SolarCore extends Block {
         private int ticks;
 
         @Override public void update() {
+            if (getBlockType() != SUN) return;
             if (light == null) {
                 light = new SolarLight(pos);
                 SolarLight.sources(world).add(light);

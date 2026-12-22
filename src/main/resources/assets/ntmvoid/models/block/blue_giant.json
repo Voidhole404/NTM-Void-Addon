@@ -1,0 +1,7 @@
+{
+  "parent": "ntmvoid:block/solar_core",
+  "textures": {
+    "particle": "ntmvoid:blocks/blue_giant",
+    "all": "ntmvoid:blocks/blue_giant"
+  }
+}

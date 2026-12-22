@@ -11,3 +11,5 @@ run/
 .env
 *.jar
 !gradle/wrapper/gradle-wrapper.jar
+
+/workshop/

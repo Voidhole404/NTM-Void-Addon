@@ -19,7 +19,7 @@ import net.minecraftforge.fml.common.event.*;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 import net.minecraftforge.fml.common.registry.GameRegistry;
 
-@Mod(modid = VoidAddon.ID, name = "Void Addon", version = "0.0.16", acceptedMinecraftVersions = "[1.12.2]",
+@Mod(modid = VoidAddon.ID, name = "Void Addon", version = "0.0.18", acceptedMinecraftVersions = "[1.12.2]",
         dependencies = "required-after:hbm;after:leafia;after:hbmspace")
 @Mod.EventBusSubscriber(modid = VoidAddon.ID)
 public final class VoidAddon {
@@ -52,7 +52,7 @@ public final class VoidAddon {
         GameRegistry.registerTileEntity(TileSolarFabricator.class, id("tile_solar_fabricator"));
         event.getRegistry().register(hive);
         event.getRegistry().registerAll(ReinforcedAsphalt.ALL);
-        event.getRegistry().register(SolarCore.SUN);
+        event.getRegistry().registerAll(SolarCore.ALL);
         GameRegistry.registerTileEntity(SolarCore.Emitter.class, id("solar_core"));
         GameRegistry.registerTileEntity(TileEntityMachineGlyphidHive.class, id("tileentity_machine_glyphid_hive"));
     }
@@ -62,7 +62,9 @@ public final class VoidAddon {
         thermalDistributionModule = module("thermal_distribution_module");
         gravityModule = module("gravity_module");
         event.getRegistry().registerAll(cigarette, thermalDistributionModule, gravityModule);
-        event.getRegistry().register(new net.minecraft.item.ItemBlock(SolarCore.SUN).setRegistryName(SolarCore.SUN.getRegistryName()));
+        for (Block star : SolarCore.ALL) {
+            event.getRegistry().register(new net.minecraft.item.ItemBlock(star).setRegistryName(star.getRegistryName()));
+        }
         for (Block road : ReinforcedAsphalt.ALL) event.getRegistry().register(new ReinforcedAsphalt.RoadItem(road));
         event.getRegistry().register(new ItemBlockBase(fabricator).setRegistryName(fabricator.getRegistryName()));
         event.getRegistry().register(new ItemBlockBase(hive).setRegistryName(hive.getRegistryName()));

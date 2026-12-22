@@ -18,7 +18,8 @@ final class RenderSolarCore extends TileEntitySpecialRenderer<SolarCore.Emitter>
     @Override
     public void render(SolarCore.Emitter tile, double x, double y, double z, float partialTicks, int destroyStage, float alpha) {
         if (destroyStage >= 0) return;
-        drawHalo(x + .5, y + .5, z + .5, alpha);
+        net.minecraft.block.Block block = tile.getBlockType();
+        if (block instanceof SolarCore) drawHalo(x + .5, y + .5, z + .5, alpha, ((SolarCore)block).haloColor);
     }
 
     static void box(BufferBuilder buf, double x, double y, double z, double X, double Y, double Z, int rgb, int alpha) {
@@ -30,6 +31,10 @@ final class RenderSolarCore extends TileEntitySpecialRenderer<SolarCore.Emitter>
     }
 
     static void drawHalo(double x, double y, double z, float alpha) {
+        drawHalo(x, y, z, alpha, SolarCore.SUN.haloColor);
+    }
+
+    private static void drawHalo(double x, double y, double z, float alpha, int rgb) {
         boolean blend = GL11.glIsEnabled(GL11.GL_BLEND);
         boolean cull = GL11.glIsEnabled(GL11.GL_CULL_FACE);
         boolean depthWrite = GL11.glGetBoolean(GL11.GL_DEPTH_WRITEMASK);
@@ -50,7 +55,7 @@ final class RenderSolarCore extends TileEntitySpecialRenderer<SolarCore.Emitter>
                 double r = .5 + (i + 1) / 16.0;
                 for (int corner : FACES) {
                     buf.pos((corner & 1) == 0 ? -r : r, (corner & 2) == 0 ? -r : r, (corner & 4) == 0 ? -r : r)
-                            .color(255, 195, 65, Math.round(OPACITY[i] * alpha)).endVertex();
+                            .color(rgb >> 16 & 255, rgb >> 8 & 255, rgb & 255, Math.round(OPACITY[i] * alpha)).endVertex();
                 }
             }
             tess.draw();

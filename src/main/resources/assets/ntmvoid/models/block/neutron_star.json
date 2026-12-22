@@ -1,0 +1,7 @@
+{
+  "parent": "ntmvoid:block/solar_core",
+  "textures": {
+    "particle": "ntmvoid:blocks/neutron_star",
+    "all": "ntmvoid:blocks/neutron_star"
+  }
+}

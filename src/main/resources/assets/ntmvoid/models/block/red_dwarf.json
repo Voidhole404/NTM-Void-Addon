@@ -1,0 +1,7 @@
+{
+  "parent": "ntmvoid:block/solar_core",
+  "textures": {
+    "particle": "ntmvoid:blocks/red_dwarf",
+    "all": "ntmvoid:blocks/red_dwarf"
+  }
+}

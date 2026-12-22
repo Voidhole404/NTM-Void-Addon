@@ -13,6 +13,11 @@ tile.ntmvoid.reinforced_asphalt_stairs.name=Сходи з посиленого �
 tile.ntmvoid.reinforced_asphalt_light_stairs.name=Сходи з посиленого асфальту зі світокаменем
 tooltip.ntmvoid.asphalt_speed=Швидкість руху +70%%
 tile.ntmvoid.solar_core.name=Сонячне ядро
+tile.ntmvoid.red_dwarf.name=Червоний карлик
+tile.ntmvoid.blue_giant.name=Блакитний гігант
+tile.ntmvoid.white_dwarf.name=Білий карлик
+tile.ntmvoid.neutron_star.name=Нейтронна зоря
+tile.ntmvoid.void_star.name=Зоря Порожнечі
 
 tile.ntmvoid.solar_fabricator.name=Синтезатор сонячного ядра
 gui.ntmvoid.solar.pause=Пауза Пауза й очікування компресії споживають 10 000 HE/с.
